@@ -13,8 +13,10 @@ import org.springframework.stereotype.Component;
 public class KafkaClassListener {
 
     private final NotificationService notificationService;
-
-    @KafkaListener(topics = KafkaConstants.PRODUCT_TOPIC + KafkaConstants.SEPARATOR + KafkaConstants.UNIT_AVAILABLE, groupId = "group-1")
+    
+    @KafkaListener(topics = KafkaConstants.PRODUCT_TOPIC + KafkaConstants.SEPARATOR + KafkaConstants.UNIT_AVAILABLE, groupId = "group-1",
+    			   containerFactory = "kafkaListenerCredentialContainerFactory"
+    )
     void productAvailable(ProductMessage productMessage) {
         log.trace("productAvailable");
 
